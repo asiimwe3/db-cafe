@@ -180,6 +180,7 @@ function paint(){
       <div class="acts">
         <select data-status="${o.orderNo}">${opts}</select>
         <button class="mini ${o.paid ? 'paid' : 'pay'}" data-paid="${o.orderNo}" data-value="${o.paid ? 'false' : 'true'}">${o.paid ? '✓ Paid' : 'Mark paid'}</button>
+        <a class="mini link" href="invoice.html?o=${encodeURIComponent(o.orderNo)}" target="_blank" rel="noopener">Invoice</a>
         <a class="mini link" href="receipt.html?o=${encodeURIComponent(o.orderNo)}" target="_blank" rel="noopener">Receipt</a>
         <a class="mini" href="tel:${String(o.phone||'').replace(/\s/g,'')}">Call</a>
         <a class="mini" href="https://wa.me/256${String(o.phone||'').replace(/\D/g,'').replace(/^0/,'')}" target="_blank" rel="noopener">WhatsApp</a>

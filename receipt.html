@@ -108,7 +108,7 @@ function paint(o){
     <div class="head">
       <img src="logo-256.webp" alt="DB Café">
       <div style="flex:1"><b>DB Café</b><small>Kyenjojo Town, Uganda · 0762 306 675</small></div>
-      <span class="badge ${o.paid ? 'paid' : ''}">${o.paid ? 'Paid' : (o.status || 'New')}</span>
+      <span class="badge ${o.paid ? 'paid' : ''}">${o.paid ? 'Paid' : 'Awaiting payment'}</span>
     </div>
     <div class="meta">
       <div><span>Receipt</span><b>${o.receiptNo || o.orderNo}</b></div>
@@ -128,12 +128,15 @@ function paint(o){
       <div class="row grand"><span>Total</span><span>${ugx(o.total)}</span></div>
     </div>
     <div class="note">
-      This receipt is issued by DB Café for an order placed on our website.
-      ${o.paid ? 'Marked paid at the café.' : 'Payment is taken at pickup or on delivery.'}
+      ${o.paid
+        ? 'Receipt issued by DB Café. Payment received in full; this is your proof of payment.'
+        : 'Payment has not been received yet, so this is not yet a valid receipt. Pay by ' + (o.paymentMethod || 'cash on delivery') + ' and the café will mark it paid, after which this page becomes your receipt.'}
+      Invoice ${o.invoiceNo || ('INV-' + o.orderNo)} covers this order.
       Keep this number if you need to ask about the order.
     </div>
     <div class="acts">
       <button class="btn" onclick="window.print()">Print or save PDF</button>
+      <a class="btn ghost" href="invoice.html?o=${encodeURIComponent(o.orderNo)}">See the invoice</a>
       <a class="btn ghost" href="https://wa.me/256762306675?text=${encodeURIComponent('Hello DB Café, I would like to ask about order ' + o.orderNo)}" target="_blank" rel="noopener">Ask about this order</a>
     </div>`;
   document.title = `Receipt ${o.receiptNo || o.orderNo} — DB Café`;

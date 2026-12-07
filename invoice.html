@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoice — DB Café</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#23180f">
+<link rel="icon" type="image/png" href="logo-64.png">
+<style>
+  :root{--ink:#23180f;--muted:#7a6a55;--line:#e8dfd2;--gold:#b3732a;--soft:#fbf8f3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--soft);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+  .sheet{max-width:520px;margin:24px auto 40px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px 22px}
+  .head{display:flex;align-items:center;gap:12px;border-bottom:1px dashed var(--line);padding-bottom:16px;margin-bottom:16px}
+  .head img{width:46px;height:46px;object-fit:contain}
+  .head b{display:block;font-size:17px;letter-spacing:.2px}
+  .head small{color:var(--muted);font-size:12px}
+  .badge{float:right;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:#fdf0e2;color:var(--gold)}
+  .badge.paid{background:#e8f6ec;color:#1f7a3d}
+  .doctype{text-align:center;font-size:12px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:13px;margin-bottom:16px}
+  .meta span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:2px}
+  .meta b{font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:14px}
+  td{padding:7px 0;border-bottom:1px solid #f4efe7;vertical-align:top}
+  td.q{width:34px;color:var(--muted)}
+  td.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .totals{border-top:2px solid var(--ink);margin-top:4px;padding-top:10px}
+  .row{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
+  .row.grand{font-size:19px;font-weight:800;padding-top:8px}
+  .due{margin-top:12px;background:#fdf6ea;border:1px solid #f0e2c9;border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.5}
+  .due b{display:block;font-size:15px;margin-bottom:2px}
+  .note{margin-top:14px;font-size:12.5px;color:var(--muted);line-height:1.55;border-top:1px dashed var(--line);padding-top:12px}
+  .acts{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .btn{flex:1;min-width:140px;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:12px 14px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+  .btn.ghost{background:#fff;color:var(--ink)}
+  .state{padding:40px 10px;text-align:center;color:var(--muted);font-size:14px}
+  .state b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+  footer{max-width:520px;margin:0 auto 40px;text-align:center;font-size:12px;color:var(--muted)}
+  footer a{color:var(--gold);font-weight:700;text-decoration:none}
+  .paybox{margin-top:14px;border:1px dashed var(--gold);border-radius:12px;padding:14px;background:#fffdf9;text-align:center}
+  .paybox b{font-size:14.5px}
+  .paybox p{margin:6px 0;font-size:13px;color:var(--muted)}
+  .paybox .code{font-family:ui-monospace,monospace;font-size:19px;font-weight:800;color:var(--ink);letter-spacing:1px;background:#f5ecdd;padding:4px 10px;border-radius:8px;display:inline-block}
+  .paybox img{display:block;margin:10px auto;border-radius:10px;background:#fff;padding:6px;border:1px solid var(--line)}
+  .paybox .how{font-size:12.5px;line-height:1.55}
+  @media print{
+    body{background:#fff}
+    .sheet{border:0;margin:0;padding:0;max-width:none;border-radius:0}
+    .acts,footer{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="sheet" id="sheet">
+  <div class="state" id="state"><b>Loading invoice…</b>One moment.</div>
+</div>
+<footer>DB Café, Kyenjojo Town · 0762 306 675 · <a href="index.html">Back to the menu</a></footer>
+
+<script>
+const API = 'https://superagent-c4c23880.base44.app/functions/cafeOrders';
+const PAY = {
+  mtn:    { label: 'MTN MoMo',     code: '', ussd: '*165#', qr: '' },
+  airtel: { label: 'Airtel Money', code: '', ussd: '*185#', qr: '' }
+};
+async function loadPay(){
+  try{
+    const r = await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'settings'})});
+    const d = await r.json();
+    if(!d.ok) return;
+    PAY.mtn = Object.assign(PAY.mtn, d.pay.mtn || {});
+    PAY.airtel = Object.assign(PAY.airtel, d.pay.airtel || {});
+  }catch(e){}
+}
+
+const params = new URLSearchParams(location.search);
+const orderNo = (params.get('o') || '').trim();
+const ugx = n => 'UGX ' + Number(n || 0).toLocaleString('en-UG');
+const sheet = document.getElementById('sheet');
+
+function when(iso){
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  return d.toLocaleString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+}
+
+function payPanel(o){
+  if (o.paid) return '';
+  const net = o.paymentMethod === 'MTN MoMo' ? PAY.mtn : (o.paymentMethod === 'Airtel Money' ? PAY.airtel : null);
+  if (!net || !net.code) return '';
+  return `<div class="paybox">
+    <b>Pay ${ugx(o.total)} with ${net.label}</b>
+    <p>Merchant code <span class="code">${net.code}</span></p>
+    ${net.qr ? `<img src="${net.qr}" alt="Scan to pay with ${net.label}" width="180" height="180">` : ''}
+    <p class="how">Scan with your phone camera, or dial ${net.ussd}, choose Pay with Merchant Code, enter ${net.code}, amount ${ugx(o.total)} and reference ${o.orderNo}.</p>
+  </div>`;
+}
+
+function paint(o){
+  const lines = String(o.itemsText || '').split('\n').filter(Boolean);
+  const rows = lines.map(l => {
+    const m = l.match(/^(\d+)\s+x\s+(.*?)\s+@\s+(.*?)\s+=\s+(.*)$/);
+    if (!m) return `<tr><td class="q"></td><td>${l}</td><td class="r"></td></tr>`;
+    return `<tr><td class="q">${m[1]}×</td><td>${m[2]}</td><td class="r">${m[4]}</td></tr>`;
+  }).join('');
+
+  sheet.innerHTML = `
+    <div class="head">
+      <img src="logo-256.webp" alt="DB Café">
+      <div style="flex:1"><b>DB Café</b><small>Kyenjojo Town, Uganda · 0762 306 675</small></div>
+      <span class="badge ${o.paid ? 'paid' : ''}">${o.paid ? 'Paid' : 'Unpaid'}</span>
+    </div>
+    <p class="doctype">Invoice</p>
+    <div class="meta">
+      <div><span>Invoice</span><b>${o.invoiceNo || ('INV-' + o.orderNo)}</b></div>
+      <div><span>Order</span><b>${o.orderNo}</b></div>
+      <div><span>Billed to</span><b>${o.name || ''}</b></div>
+      <div><span>Phone</span><b>${o.phone || ''}</b></div>
+      <div><span>Issued</span><b>${when(o.created_date)}</b></div>
+      <div><span>Type</span><b>${o.method || ''}</b></div>
+      ${o.method === 'Delivery' ? `<div style="grid-column:1/-1"><span>Deliver to</span><b>${o.address || ''}</b></div>` : ''}
+      ${o.note ? `<div style="grid-column:1/-1"><span>Note</span><b>${o.note}</b></div>` : ''}
+    </div>
+    <table>${rows}</table>
+    <div class="totals">
+      <div class="row"><span>Subtotal</span><span>${ugx(o.subtotal)}</span></div>
+      <div class="row"><span>Delivery</span><span>${o.deliveryFee ? ugx(o.deliveryFee) : 'Confirmed on the call'}</span></div>
+      <div class="row grand"><span>Amount due</span><span>${ugx(o.total)}</span></div>
+    </div>
+    <div class="due">
+      <b>${o.paid ? 'Paid in full' : 'Payable now'}</b>
+      ${o.paid
+        ? 'This invoice has been settled. The matching receipt is on your receipt link.'
+        : `Settle by ${o.paymentMethod || 'cash'} before or on delivery. Use ${o.orderNo} as the payment reference so the kitchen can match it.`}
+    </div>
+    ${payPanel(o)}
+    <div class="note">
+      This is an invoice for an order placed with DB Café. It is not a receipt.
+      A receipt is issued once payment is received, quoting receipt number ${o.receiptNo || ('RCPT-' + o.orderNo)}.
+    </div>
+    <div class="acts">
+      <button class="btn" onclick="window.print()">Print or save PDF</button>
+      <a class="btn ghost" href="receipt.html?o=${encodeURIComponent(o.orderNo)}">See the receipt</a>
+    </div>`;
+  document.title = `Invoice ${o.invoiceNo || ('INV-' + o.orderNo)} — DB Café`;
+}
+
+async function load(){
+  if (!orderNo){
+    sheet.innerHTML = '<div class="state"><b>No invoice selected</b>Open the link from your order confirmation, or <a href="index.html">go back to the menu</a>.</div>';
+    return;
+  }
+  try{
+    await loadPay();
+    const res = await fetch(API, { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ action:'get', orderNo }) });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || 'Not found');
+    paint(data.order);
+  }catch(e){
+    sheet.innerHTML = '<div class="state"><b>We could not load that invoice</b>' +
+      (orderNo ? 'Check the order number: ' + orderNo : '') +
+      '<br><br><a class="btn ghost" href="index.html">Back to the menu</a></div>';
+  }
+}
+load();
+</script>
+</body>
+</html>

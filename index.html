@@ -207,7 +207,8 @@ function showDone(d){
     '<p>Thank you '+d.name.split(' ')[0]+'. Your order is in the café dashboard and the kitchen can see it now. '+
     'Total '+ugx(d.total)+', delivery fee confirmed when we call you.</p>'+
     payHtml+
-    '<a class="btn dark" href="receipt.html?o='+encodeURIComponent(d.orderNo)+'">Open your receipt →</a>'+
+    '<a class="btn dark" href="invoice.html?o='+encodeURIComponent(d.orderNo)+'">Open your invoice →</a>'+
+    '<a class="btn ghost" style="display:block;margin:0 0 8px" href="receipt.html?o='+encodeURIComponent(d.orderNo)+'">See your receipt</a>'+
     '<button type="button" class="doneagain" onclick="resetDone()">Order something else</button>';
   box.style.display='block';
   if(form) form.style.display='none';
