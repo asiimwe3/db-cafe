@@ -262,6 +262,158 @@ textarea.field,.field textarea{min-height:84px;resize:vertical}
   html{scroll-behavior:auto}
 }
 
+
+/* ===== reference-matched skin: forest green, gold, cream ===== */
+:root{
+  --forest:#0f2e22;--forest-deep:#0b241a;--forest-mid:#153c2c;
+  --gold:#c9a227;--gold-2:#e5c46a;--gold-ink:#2a1f06;
+  --cream:#f7f1e3;--cream-2:#fbf7ee;--paper:#ffffff;
+  --ink:#14231c;--muted:#6b7268;--line:#e6ddc9;
+}
+body{background:var(--cream);color:var(--ink)}
+
+/* header */
+.nav{background:var(--forest-deep);border-bottom:1px solid rgba(201,162,39,.28);backdrop-filter:none}
+.navin{padding:12px 24px}
+.brandlogo{background:transparent;padding:0;width:104px;height:56px;border-radius:8px}
+.links{color:#e9e2d2}
+.links a{position:relative;padding:6px 0;font-weight:500;letter-spacing:.02em}
+.links a:hover{color:var(--gold-2)}
+.links a:hover:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--gold);border-radius:2px}
+.cartbtn{background:transparent;color:var(--gold-2);border:1px solid rgba(201,162,39,.55);font-weight:600}
+.cartbtn:hover{background:rgba(201,162,39,.12)}
+.count{background:var(--gold);color:var(--gold-ink);font-weight:800}
+.topline{background:#08190f;color:var(--gold-2);letter-spacing:.16em}
+
+/* hero */
+.hero{max-width:100%;margin:0;padding:0;background:var(--forest)}
+.heroBox{max-width:1180px;margin:0 auto;min-height:600px;border-radius:0;box-shadow:none;
+  background:var(--forest);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:36px;
+  padding:56px 24px 64px;position:relative;overflow:visible}
+.heroBox:before{display:none}
+.heroText{padding:0;max-width:560px;color:var(--cream)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold-2);font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.eyebrow:before{content:"";width:26px;height:1px;background:var(--gold);display:block}
+.hero h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(42px,5.6vw,76px);line-height:1.02;letter-spacing:-.02em;color:#fdfaf2;margin:20px 0 18px}
+.hero h1 em{font-style:italic;color:var(--gold-2);font-weight:500}
+.hero p{color:#d8d2c2;font-size:16.5px;line-height:1.75;max-width:470px}
+.heroActions{margin-top:30px;gap:14px}
+.btn{background:var(--gold);color:var(--gold-ink);border-radius:999px;padding:15px 26px;font-weight:700;letter-spacing:.01em;display:inline-flex;align-items:center;gap:10px;box-shadow:0 10px 26px rgba(201,162,39,.22);border:1px solid transparent}
+.btn:hover{background:var(--gold-2);transform:translateY(-1px)}
+.btn span{transition:transform .2s ease}
+.btn:hover span{transform:translateX(3px)}
+.btn.outline{background:transparent;color:#f2ecdd;border:1px solid rgba(233,226,210,.4);box-shadow:none}
+.btn.outline:hover{border-color:var(--gold);color:var(--gold-2);background:rgba(201,162,39,.08)}
+.heroNote{color:#b9b3a3;font-size:12.5px;margin-top:22px}
+.heroDish{width:100%;max-width:520px;aspect-ratio:1/1;object-fit:cover;border-radius:50%;justify-self:center;
+  border:10px solid rgba(201,162,39,.35);box-shadow:0 40px 90px rgba(0,0,0,.45);background:#1a3b2c}
+
+/* intro band */
+.intro{max-width:1180px;margin:0 auto;padding:74px 24px 44px;text-align:center;display:block}
+.intro>div{max-width:760px;margin:0 auto}
+.intro .kicker{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:700}
+.intro h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-.015em;margin:14px 0 0}
+.intro p{max-width:620px;margin:18px auto 0;color:var(--muted);font-size:16px;line-height:1.8}
+
+/* menu + category cards */
+.menu{background:var(--cream-2);padding:64px 0 74px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.menu .sectionhead{max-width:1180px;margin:0 auto 30px;padding:0 24px;text-align:center;display:block}
+.menu .sectionhead>div{max-width:720px;margin:0 auto}
+.menu .sectionhead .kicker{display:inline-flex;flex-direction:column;align-items:center;gap:10px;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:12px;font-weight:700}
+.menu .sectionhead .kicker:before{content:"";width:34px;height:34px;border-radius:50%;border:1px solid rgba(201,162,39,.5);
+  background:radial-gradient(circle at 50% 50%,rgba(201,162,39,.18),transparent 70%)}
+.menu .sectionhead h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(30px,4vw,44px);letter-spacing:-.015em;margin:12px 0 0}
+.menu .sectionhead p{color:var(--muted);max-width:620px;margin:14px auto 0;font-size:15.5px;line-height:1.8}
+.catgrid{max-width:1180px;margin:0 auto 34px;padding:0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.mcat.catcard{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:1px solid var(--line);border-radius:20px;
+  background:var(--paper);box-shadow:0 12px 30px rgba(15,46,34,.07);overflow:hidden;text-align:left;position:relative;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.mcat.catcard:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(15,46,34,.13);border-color:rgba(201,162,39,.55)}
+.mcat.catcard.on{border-color:var(--gold);box-shadow:0 18px 40px rgba(201,162,39,.2)}
+.catpic{display:block;aspect-ratio:4/3;overflow:hidden;background:#eee}
+.catpic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.mcat.catcard:hover .catpic img{transform:scale(1.06)}
+.catbody{display:flex;align-items:center;gap:10px;padding:16px 18px}
+.catbody b{font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.caticon{width:30px;height:30px;border-radius:50%;background:rgba(201,162,39,.14);color:#8a6d10;display:grid;place-items:center;flex:none}
+.caticon svg{width:16px;height:16px}
+.catarrow{position:absolute;right:14px;bottom:14px;width:34px;height:34px;border-radius:50%;background:var(--forest);color:var(--gold-2);
+  display:grid;place-items:center;font-size:15px;transition:background .2s ease,color .2s ease}
+.mcat.catcard:hover .catarrow{background:var(--gold);color:var(--gold-ink)}
+.mcat.catcard .catbody{padding-right:56px}
+.grid{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* dish cards */
+.dish{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 26px rgba(15,46,34,.06);transition:transform .25s ease,box-shadow .25s ease}
+.dish:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(15,46,34,.12)}
+.dishpic{aspect-ratio:4/3;object-fit:cover;width:100%}
+.dishbody{padding:16px 18px 18px}
+.dishbody h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px;letter-spacing:-.01em}
+.dishbody p{color:var(--muted);font-size:13.5px;line-height:1.65}
+.dishfoot{border-top:1px solid var(--line);padding-top:12px;margin-top:12px;display:flex;align-items:center;justify-content:space-between}
+.price{color:#8a6d10;font-weight:800;font-family:Fraunces,Georgia,serif;font-size:17px}
+.add{background:var(--forest);color:#f3ecda;border-radius:999px;padding:9px 16px;font-weight:600;font-size:13px;border:0}
+.add:hover{background:var(--gold);color:var(--gold-ink)}
+
+/* features */
+.features{max-width:1180px;margin:0 auto;padding:56px 24px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;background:transparent}
+.feature{display:flex;align-items:center;gap:14px;background:transparent;border:0;padding:0}
+.featicon{width:54px;height:54px;border-radius:50%;background:rgba(201,162,39,.15);color:#8a6d10;display:grid;place-items:center;flex:none}
+.featicon svg{width:24px;height:24px}
+.feature b{font-family:Fraunces,Georgia,serif;font-size:17px;font-weight:600;color:var(--ink)}
+.feature small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+
+/* bottom order bar */
+.orderbar{background:var(--forest);padding:0}
+.orderbarin{max-width:1180px;margin:0 auto;padding:26px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.orderbarin p{margin:0;color:#e9e2d2;font-size:15px}
+.orderbarin p b{font-family:Fraunces,Georgia,serif;color:#fdfaf2;font-size:18px}
+.btn.gold{background:var(--gold);color:var(--gold-ink)}
+
+/* footer, drawer, forms to match */
+.contact{background:var(--forest-deep);color:#d9d3c3}
+.contactin h3{font-family:Fraunces,Georgia,serif;color:var(--gold-2);font-weight:600}
+.contactin a{color:#e9e2d2}
+.contactin a:hover{color:var(--gold-2)}
+.foot{color:#a9a293;border-top:1px solid rgba(201,162,39,.2)}
+.drawer{background:var(--cream-2)}
+.drawhead{background:var(--forest);color:var(--cream)}
+.drawhead h2{font-family:Fraunces,Georgia,serif;font-weight:600;color:#fdfaf2}
+.close{color:var(--gold-2)}
+.orderbox{background:var(--forest);border-radius:24px;color:#efe9da;box-shadow:0 24px 60px rgba(11,36,26,.35)}
+.orderbox h2{font-family:Fraunces,Georgia,serif;color:#fdfaf2}
+.orderbox p{color:#cfc8b7}
+.ordertotal b,.ordertotal span{color:var(--gold-2)}
+.field{border-radius:12px;border:1px solid var(--line);background:var(--paper)}
+.field:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.18)}
+.formlabel{color:#e8e1d1;font-weight:600}
+.send{background:var(--gold);color:var(--gold-ink);border-radius:999px;font-weight:700;padding:15px 24px;border:0}
+.send:hover{background:var(--gold-2)}
+.paybox{background:#0a2018;border:1px solid rgba(201,162,39,.28);border-radius:16px;color:#e8e1d1}
+.paybox h4{font-family:Fraunces,Georgia,serif;color:var(--gold-2)}
+.paybox p{color:#cfc8b7!important}
+.paycode{color:var(--gold-2);font-weight:800}
+
+/* responsive */
+@media(max-width:1000px){
+  .heroBox{grid-template-columns:1fr;padding:44px 22px 52px;min-height:0;gap:28px}
+  .heroDish{max-width:360px;border-width:8px}
+  .catgrid{grid-template-columns:repeat(2,1fr)}
+  .features{grid-template-columns:1fr;gap:18px}
+  .intro{padding:56px 22px 32px}
+}
+@media(max-width:640px){
+  .navin{padding:10px 16px}
+  .hero h1{font-size:clamp(34px,9vw,44px)}
+  .heroDish{max-width:280px}
+  .catgrid{grid-template-columns:1fr 1fr;gap:12px;padding:0 16px}
+  .catbody{padding:12px 12px;padding-right:44px}
+  .catbody b{font-size:14.5px}
+  .caticon{width:26px;height:26px}
+  .catarrow{width:28px;height:28px;right:10px;bottom:10px;font-size:13px}
+  .orderbarin{justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -269,10 +421,10 @@ textarea.field,.field textarea{min-height:84px;resize:vertical}
 <div class="topline">Freshly made • Warm hospitality • Kyenjojo Town, Uganda</div>
 <header class="nav"><div class="navin"><a class="brand" href="#home" aria-label="DB Café home"><img class="brandlogo" src="logo-256.webp" width="256" height="199" alt="DB Café — Good Food, Good Mood"></a><nav class="links"><a href="#home">Home</a><a href="#menu">Menu</a><a href="#delivery">Delivery</a><a href="#about">Our Café</a><a href="#contact">Contact</a></nav><div class="navright"><button class="cartbtn" onclick="openCart()">Your order <span id="count">0</span></button></div></div></header>
 <main id="home">
-<section class="hero"><div class="heroBox"><div class="heroText"><div class="eyebrow">Welcome to DB Café · Kyenjojo</div><h1>Good Food.<br><em>Good Mood.</em></h1><p>Come in for a warm café experience, or enjoy your favourites wherever you are. Browse our menu and send your order straight to us on WhatsApp.</p><div class="heroActions"><a class="btn" href="#menu">Explore the menu <span>→</span></a><a class="btn outline" href="https://wa.me/256762306675?text=Hello%20DB%20Cafe%2C%20I%27d%20like%20to%20make%20an%20enquiry.">Chat with us</a></div><div class="heroNote">Delivery and pickup available in Kyenjojo — confirm area and fee when ordering.</div></div></div></section>
+<section class="hero"><div class="heroBox"><div class="heroText"><div class="eyebrow">Welcome to DB Café · Kyenjojo</div><h1>Good Food.<br><em>Good Mood.</em></h1><p>Come in for a warm café experience, or enjoy your favourites wherever you are. Browse our menu and send your order straight to us on WhatsApp.</p><div class="heroActions"><a class="btn" href="#menu">Explore the menu <span>→</span></a><a class="btn outline" href="https://wa.me/256762306675?text=Hello%20DB%20Cafe%2C%20I%27d%20like%20to%20make%20an%20enquiry.">Chat with us</a></div><div class="heroNote">Delivery and pickup available in Kyenjojo — confirm area and fee when ordering.</div></div><img class="heroDish" src="grilled-chicken.webp" alt="Grilled chicken with salad and fries served at DB Café" width="760" height="760" loading="eager" decoding="async"></div></section>
 <section class="intro"><div><div class="kicker">A little taste of happiness</div><h2>Your local spot for<br>feel-good food.</h2></div><p>At DB Café, we believe good meals bring people together. Enjoy a relaxed setting, friendly service and freshly prepared favourites. Place an order online and we’ll confirm availability, total and delivery details with you.</p></section>
-<section class="features"><div class="feature"><span class="featureindex">01</span><div><b>Made fresh</b><small>Prepared when you order</small></div></div><div class="feature"><span class="featureindex">02</span><div><b>Delivery or pickup</b><small>Choose what works for you</small></div></div><div class="feature"><span class="featureindex">03</span><div><b>Easy WhatsApp ordering</b><small>Talk directly to our team</small></div></div></section>
-<section class="menu" id="menu"><div class="sectionhead"><div><div class="kicker">From our kitchen</div><h2>Explore the menu</h2></div><p>Choose what you’re craving, add it to your order and send your request to DB Café. We’ll confirm today's availability and prices on WhatsApp.</p></div><div class="notice"><b>Menu preview:</b> These are sample menu ideas and are not a confirmed live menu. Please confirm availability and prices with DB Café before payment. Delivery charges are confirmed by WhatsApp.</div><div class="mcatbar"><button class="mcat on" data-mcat="all" onclick="setMenuCat('all')">All dishes</button><button class="mcat" data-mcat="local" onclick="setMenuCat('local')">Ugandan local</button><button class="mcat" data-mcat="fast" onclick="setMenuCat('fast')">Fast food</button><button class="mcat" data-mcat="drinks" onclick="setMenuCat('drinks')">Drinks</button></div><div class="grid" id="menuGrid"></div></section>
+<section class="features"><div class="feature"><span class="featicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 14h13v3H3zM16 14l4-6h-5"/><circle cx="6" cy="19" r="1.6"/><circle cx="16" cy="19" r="1.6"/></svg></span><div><b>Made fresh</b><small>Prepared when you order</small></div></div><div class="feature"><span class="featicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></span><div><b>Delivery or pickup</b><small>Choose what works for you</small></div></div><div class="feature"><span class="featicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M2.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5M14 20c0-2.2 1.6-3.8 3.6-3.8 2 0 3.9 1.6 3.9 3.8"/></svg></span><div><b>Easy WhatsApp ordering</b><small>Talk directly to our team</small></div></div></section>
+<section class="menu" id="menu"><div class="sectionhead"><div><div class="kicker">From our kitchen</div><h2>Explore the menu</h2></div><p>Choose what you’re craving, add it to your order and send your request to DB Café. We’ll confirm today's availability and prices on WhatsApp.</p></div><div class="notice"><b>Menu preview:</b> These are sample menu ideas and are not a confirmed live menu. Please confirm availability and prices with DB Café before payment. Delivery charges are confirmed by WhatsApp.</div><div class="catgrid"><button class="mcat on catcard" data-mcat="all" onclick="setMenuCat('all')" aria-pressed="true"><span class="catpic"><img src="db-cafe-hero-sm.webp" alt="All dishes" loading="lazy" width="320" height="240"></span><span class="catbody"><span class="caticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>All dishes</b></span><span class="catarrow" aria-hidden="true">&#8594;</span></button><button class="mcat catcard" data-mcat="local" onclick="setMenuCat('local')" aria-pressed="false"><span class="catpic"><img src="matooke-beef.webp" alt="Ugandan local" loading="lazy" width="320" height="240"></span><span class="catbody"><span class="caticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h16v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M2 9h20M8 6c0-1 1-1.5 1-2.5M12 6c0-1 1-1.5 1-2.5M16 6c0-1 1-1.5 1-2.5"/></svg></span><b>Ugandan local</b></span><span class="catarrow" aria-hidden="true">&#8594;</span></button><button class="mcat catcard" data-mcat="fast" onclick="setMenuCat('fast')" aria-pressed="false"><span class="catpic"><img src="burger.webp" alt="Fast food" loading="lazy" width="320" height="240"></span><span class="catbody"><span class="caticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 11a9 9 0 0 1 18 0H3Z"/><path d="M3 15h18M4 19h16"/></svg></span><b>Fast food</b></span><span class="catarrow" aria-hidden="true">&#8594;</span></button><button class="mcat catcard" data-mcat="drinks" onclick="setMenuCat('drinks')" aria-pressed="false"><span class="catpic"><img src="mango-juice.webp" alt="Drinks" loading="lazy" width="320" height="240"></span><span class="catbody"><span class="caticon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4h11l-1 12a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4L6 4Z"/><path d="M17 8h2a2.5 2.5 0 0 1 0 5h-2.3"/></svg></span><b>Drinks</b></span><span class="catarrow" aria-hidden="true">&#8594;</span></button></div><div class="grid" id="menuGrid"></div></section>
 <section class="delivery" id="delivery">
 <div class="sectionhead"><div><div class="kicker">Delivery in Kyenjojo</div><h2>Where we deliver</h2></div><p>We deliver across Kyenjojo Town Council. Find your area below, or send us your pin on WhatsApp and we will come to you.</p></div>
 <div class="deliverywrap">
@@ -284,7 +436,7 @@ textarea.field,.field textarea{min-height:84px;resize:vertical}
 <section class="orderband"><div class="orderbox"><div><h2>Good food is just a message away.</h2><p>Build your order here, choose delivery or pickup, and send it straight to our kitchen. Our team will reply to confirm your order and the final total.</p></div><button class="btn" onclick="openCart()">Start your order →</button></div></section>
 <section class="about" id="about"><div class="aboutpic" role="img" aria-label="Warmly lit DB Café interior with wood finishes and green plants"></div><div><div class="kicker">The DB Café feeling</div><h2>A warm welcome, every time.</h2><p>Designed around warm wood, golden light and natural greenery, DB Café is a welcoming place to catch up, take a break and enjoy something delicious.</p><p>Find us in <b>Kyenjojo Town, Uganda</b>. Call or WhatsApp us for directions, reservations and today's menu.</p><a class="btn dark" href="https://wa.me/256762306675?text=Hello%20DB%20Cafe%2C%20please%20share%20your%20location%20and%20today%27s%20menu.">Ask us on WhatsApp</a></div></section>
 </main>
-<footer id="contact"><div class="contact"><div class="contactin"><div><img src="logo-256.webp" width="256" height="199" alt="DB Café logo" style="width:150px;max-width:100%;height:105px;object-fit:contain;background:#020703;border-radius:10px;padding:4px"><p>Good Food, Good Mood.<br>Your warm neighbourhood café in Kyenjojo.</p></div><div><h3>Visit us</h3><p>Kyenjojo Town<br>Uganda</p><a href="https://www.google.com/maps/search/?api=1&query=Kyenjojo+Town+Uganda" target="_blank" rel="noopener">Find Kyenjojo on the map ↗</a></div><div><h3>Get in touch</h3><p><a href="tel:+256762306675">+256 762 306675</a><br><a href="https://wa.me/256762306675" target="_blank" rel="noopener">WhatsApp DB Café ↗</a></p><p>For delivery, pickup and menu enquiries.</p></div></div></div><div class="foot">© <span id="year"></span> DB Café · Kyenjojo Town, Uganda. All rights reserved.</div><span style="opacity:.55;font-size:11px">· <a href="privacy.html" style="color:inherit;text-decoration:none">Privacy</a> · <a href="terms.html" style="color:inherit;text-decoration:none">Terms</a> · <a href="admin.html" style="color:inherit;text-decoration:none">Staff orders</a></span></footer>
+<section class="orderbar"><div class="orderbarin"><p><b>DB Café</b> — Good Food. Good Mood.</p><a class="btn gold" href="#menu">Order now <span>→</span></a></div></section><footer id="contact"><div class="contact"><div class="contactin"><div><img src="logo-256.webp" width="256" height="199" alt="DB Café logo" style="width:150px;max-width:100%;height:105px;object-fit:contain;background:#020703;border-radius:10px;padding:4px"><p>Good Food, Good Mood.<br>Your warm neighbourhood café in Kyenjojo.</p></div><div><h3>Visit us</h3><p>Kyenjojo Town<br>Uganda</p><a href="https://www.google.com/maps/search/?api=1&query=Kyenjojo+Town+Uganda" target="_blank" rel="noopener">Find Kyenjojo on the map ↗</a></div><div><h3>Get in touch</h3><p><a href="tel:+256762306675">+256 762 306675</a><br><a href="https://wa.me/256762306675" target="_blank" rel="noopener">WhatsApp DB Café ↗</a></p><p>For delivery, pickup and menu enquiries.</p></div></div></div><div class="foot">© <span id="year"></span> DB Café · Kyenjojo Town, Uganda. All rights reserved.</div><span style="opacity:.55;font-size:11px">· <a href="privacy.html" style="color:inherit;text-decoration:none">Privacy</a> · <a href="terms.html" style="color:inherit;text-decoration:none">Terms</a> · <a href="admin.html" style="color:inherit;text-decoration:none">Staff orders</a></span></footer>
 <div class="drawerback" id="drawerback" onclick="backdropClose(event)"><aside class="drawer"><div class="drawhead"><h2>Your order</h2><button class="close" onclick="closeCart()" aria-label="Close cart">×</button></div><div id="cartitems" class="cartitems"><div class="empty">Your basket is waiting for something delicious.</div></div><div id="doneBox" class="donebox" style="display:none"></div><form id="checkout" onsubmit="sendOrder(event)"><label class="formlabel" for="customer">Your name</label><input class="field" id="customer" required placeholder="Enter your name"><label class="formlabel" for="phone">Phone number</label><input class="field" id="phone" required type="tel" placeholder="Your contact number"><label class="formlabel">How would you like your order?</label><div class="deliveryopts"><label><input type="radio" name="method" value="Delivery" checked onchange="toggleAddress()"> Delivery</label><label><input type="radio" name="method" value="Pickup" onchange="toggleAddress()"> Pickup</label></div><div id="addresswrap"><label class="formlabel" for="address">Delivery location / address</label><div class="areachips"><button type="button" class="areachip" data-area="Kyenjojo Market / town centre">Kyenjojo Market / town centre</button><button type="button" class="areachip" data-area="Kasiina">Kasiina</button><button type="button" class="areachip" data-area="District Headquarters side">District Headquarters side</button><button type="button" class="areachip" data-area="Link Bus Park">Link Bus Park</button><button type="button" class="areachip" data-area="Kirongo">Kirongo</button><button type="button" class="areachip" data-area="Kyamutasa">Kyamutasa</button><button type="button" class="areachip" data-area="Ntoma">Ntoma</button><button type="button" class="areachip" data-area="Nyantungo">Nyantungo</button></div><textarea class="field" id="address" rows="2" placeholder="Area, landmark and directions"></textarea></div><label class="formlabel">How will you pay?</label><div class="paychoice" id="paychoice">
 <label class="payopt"><input type="radio" name="pay" value="Cash" checked><span><b>Cash</b><small>On delivery or at pickup</small></span></label>
 <label class="payopt" id="payMtn" style="display:none"><input type="radio" name="pay" value="MTN MoMo"><span><b>MTN MoMo</b><small>Scan or dial to pay now</small></span></label>
