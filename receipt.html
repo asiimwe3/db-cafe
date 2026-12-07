@@ -41,6 +41,12 @@
     .sheet{border:0;margin:0;padding:0;max-width:none;border-radius:0}
     .acts,footer{display:none}
   }
+.paybox{margin-top:14px;border:1px dashed var(--gold);border-radius:12px;padding:14px;background:#fffdf9;text-align:center}
+.paybox b{font-size:14.5px}
+.paybox p{margin:6px 0;font-size:13px;color:var(--muted)}
+.paybox .code{font-family:ui-monospace,monospace;font-size:19px;font-weight:800;color:var(--ink);letter-spacing:1px;background:#f5ecdd;padding:4px 10px;border-radius:8px;display:inline-block}
+.paybox img{display:block;margin:10px auto;border-radius:10px;background:#fff;padding:6px;border:1px solid var(--line)}
+.paybox .how{font-size:12.5px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -51,6 +57,19 @@
 
 <script>
 const API = 'https://superagent-c4c23880.base44.app/functions/cafeOrders';
+const PAY = {
+  mtn:    { label: 'MTN MoMo',     code: '', ussd: '*165#', qr: '' },
+  airtel: { label: 'Airtel Money', code: '', ussd: '*185#', qr: '' }
+};
+async function loadPay(){
+  try{
+    const r = await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'settings'})});
+    const d = await r.json();
+    if(!d.ok) return;
+    PAY.mtn = Object.assign(PAY.mtn, d.pay.mtn || {});
+    PAY.airtel = Object.assign(PAY.airtel, d.pay.airtel || {});
+  }catch(e){}
+}
 const params = new URLSearchParams(location.search);
 const orderNo = (params.get('o') || '').trim();
 const ugx = n => 'UGX ' + Number(n || 0).toLocaleString('en-UG');
@@ -62,6 +81,21 @@ function when(iso){
   return d.toLocaleString('en-GB', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
 }
 
+
+function payPanel(o){
+  if (o.paid) return '';
+  const net = o.paymentMethod === 'MTN MoMo' ? PAY.mtn : (o.paymentMethod === 'Airtel Money' ? PAY.airtel : null);
+  if (!net || !net.code) return '';
+  const qr = net.qr;
+  return `<div class="paybox">
+    <b>Pay ${ugx(o.total)} with ${net.label}</b>
+    <p>Merchant code <span class="code">${net.code}</span></p>
+    ${qr ? `<img src="${qr}"` alt="Scan to pay with ${net.label}" width="180" height="180">` : ""}
+    <p class="how">Scan with your phone camera, or dial ${net.ussd}, choose Pay with Merchant Code, enter ${net.code}, amount ${ugx(o.total)} and reference ${o.orderNo}.</p>
+  </div>`;
+}
+
+let ready = null;
 function paint(o){
   const lines = String(o.itemsText || '').split('\n').filter(Boolean);
   const rows = lines.map(l => {
@@ -85,6 +119,7 @@ function paint(o){
       <div><span>Placed</span><b>${when(o.created_date)}</b></div>
       ${o.method === 'Delivery' ? `<div style="grid-column:1/-1"><span>Deliver to</span><b>${o.address || ''}</b></div>` : ''}
       ${o.note ? `<div style="grid-column:1/-1"><span>Note</span><b>${o.note}</b></div>` : ''}
+      <div><span>Payment</span><b>${o.paid ? (o.paymentMethod || 'Paid') : (o.paymentMethod || 'Cash on delivery')}</b></div>
     </div>
     <table>${rows}</table>
     <div class="totals">
@@ -110,6 +145,7 @@ async function load(){
     return;
   }
   try{
+    await loadPay();
     const res = await fetch(API, { method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ action:'get', orderNo }) });
     const data = await res.json();

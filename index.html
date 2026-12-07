@@ -49,6 +49,18 @@
 .donebox p{color:#5b4c3a;font-size:14px;line-height:1.5;margin:0 0 12px}
 .donebox .btn{display:block;margin:0 0 8px}
 .doneagain{background:none;border:0;color:#8a7455;font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline}
+.paychoice{display:grid;gap:8px;margin:6px 0 14px}
+.payopt{display:flex;align-items:center;gap:10px;border:1px solid #e6ded3;background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer}
+.payopt:has(input:checked){border-color:#b3732a;box-shadow:0 0 0 3px #f7ecdd}
+.payopt input{accent-color:#b3732a;width:18px;height:18px}
+.payopt b{display:block;font-size:14px}
+.payopt small{color:#7d6a53;font-size:12px}
+.paybox{border:1px solid #e6ded3;border-radius:14px;padding:14px;background:#fffdf9;margin:0 0 12px}
+.paybox h4{margin:0 0 6px;font-size:15px}
+.paycode{font-family:ui-monospace,monospace;font-size:22px;font-weight:800;letter-spacing:1px;color:#23180f;background:#f5ecdd;border-radius:10px;padding:8px 12px;display:inline-block;margin:4px 0 10px}
+.paysteps{margin:0;padding-left:18px;color:#5b4c3a;font-size:13.5px;line-height:1.6}
+.payqr{display:block;width:190px;height:190px;margin:12px auto 4px;border-radius:12px;background:#fff;padding:8px;border:1px solid #e6ded3}
+.payref{font-family:ui-monospace,monospace;font-size:13px;font-weight:700;color:#b3732a}
 </style>
 </head>
 <body>
@@ -71,7 +83,11 @@
 <section class="about" id="about"><div class="aboutpic" role="img" aria-label="Warmly lit DB Café interior with wood finishes and green plants"></div><div><div class="kicker">The DB Café feeling</div><h2>A warm welcome, every time.</h2><p>Designed around warm wood, golden light and natural greenery, DB Café is a welcoming place to catch up, take a break and enjoy something delicious.</p><p>Find us in <b>Kyenjojo Town, Uganda</b>. Call or WhatsApp us for directions, reservations and today's menu.</p><a class="btn dark" href="https://wa.me/256762306675?text=Hello%20DB%20Cafe%2C%20please%20share%20your%20location%20and%20today%27s%20menu.">Ask us on WhatsApp</a></div></section>
 </main>
 <footer id="contact"><div class="contact"><div class="contactin"><div><img src="logo-256.webp" width="256" height="199" alt="DB Café logo" style="width:150px;max-width:100%;height:105px;object-fit:contain;background:#020703;border-radius:10px;padding:4px"><p>Good Food, Good Mood.<br>Your warm neighbourhood café in Kyenjojo.</p></div><div><h3>Visit us</h3><p>Kyenjojo Town<br>Uganda</p><a href="https://www.google.com/maps/search/?api=1&query=Kyenjojo+Town+Uganda" target="_blank" rel="noopener">Find Kyenjojo on the map ↗</a></div><div><h3>Get in touch</h3><p><a href="tel:+256762306675">+256 762 306675</a><br><a href="https://wa.me/256762306675" target="_blank" rel="noopener">WhatsApp DB Café ↗</a></p><p>For delivery, pickup and menu enquiries.</p></div></div></div><div class="foot">© <span id="year"></span> DB Café · Kyenjojo Town, Uganda. All rights reserved.</div><span style="opacity:.55;font-size:11px">· <a href="admin.html" style="color:inherit;text-decoration:none">Staff orders</a></span></footer>
-<div class="drawerback" id="drawerback" onclick="backdropClose(event)"><aside class="drawer"><div class="drawhead"><h2>Your order</h2><button class="close" onclick="closeCart()" aria-label="Close cart">×</button></div><div id="cartitems" class="cartitems"><div class="empty">Your basket is waiting for something delicious.</div></div><div id="doneBox" class="donebox" style="display:none"></div><form id="checkout" onsubmit="sendOrder(event)"><label class="formlabel">Your name</label><input class="field" id="customer" required placeholder="Enter your name"><label class="formlabel">Phone number</label><input class="field" id="phone" required type="tel" placeholder="Your contact number"><label class="formlabel">How would you like your order?</label><div class="deliveryopts"><label><input type="radio" name="method" value="Delivery" checked onchange="toggleAddress()"> Delivery</label><label><input type="radio" name="method" value="Pickup" onchange="toggleAddress()"> Pickup</label></div><div id="addresswrap"><label class="formlabel">Delivery location / address</label><div class="areachips"><button type="button" class="areachip" data-area="Kyenjojo Market / town centre">Kyenjojo Market / town centre</button><button type="button" class="areachip" data-area="Kasiina">Kasiina</button><button type="button" class="areachip" data-area="District Headquarters side">District Headquarters side</button><button type="button" class="areachip" data-area="Link Bus Park">Link Bus Park</button><button type="button" class="areachip" data-area="Kirongo">Kirongo</button><button type="button" class="areachip" data-area="Kyamutasa">Kyamutasa</button><button type="button" class="areachip" data-area="Ntoma">Ntoma</button><button type="button" class="areachip" data-area="Nyantungo">Nyantungo</button></div><textarea class="field" id="address" rows="2" placeholder="Area, landmark and directions"></textarea></div><label class="formlabel">Order note (optional)</label><textarea class="field" id="note" rows="2" placeholder="Any preferences or instructions?"></textarea><div class="ordertotal" id="ordertotal"><span>Total</span><b>UGX 0</b></div><div class="totalnote">The total above is the food only. The delivery fee is confirmed by DB Café on WhatsApp, and sending this order does not charge you.</div><button class="btn dark send" type="submit">Place order</button></form></aside></div>
+<div class="drawerback" id="drawerback" onclick="backdropClose(event)"><aside class="drawer"><div class="drawhead"><h2>Your order</h2><button class="close" onclick="closeCart()" aria-label="Close cart">×</button></div><div id="cartitems" class="cartitems"><div class="empty">Your basket is waiting for something delicious.</div></div><div id="doneBox" class="donebox" style="display:none"></div><form id="checkout" onsubmit="sendOrder(event)"><label class="formlabel">Your name</label><input class="field" id="customer" required placeholder="Enter your name"><label class="formlabel">Phone number</label><input class="field" id="phone" required type="tel" placeholder="Your contact number"><label class="formlabel">How would you like your order?</label><div class="deliveryopts"><label><input type="radio" name="method" value="Delivery" checked onchange="toggleAddress()"> Delivery</label><label><input type="radio" name="method" value="Pickup" onchange="toggleAddress()"> Pickup</label></div><div id="addresswrap"><label class="formlabel">Delivery location / address</label><div class="areachips"><button type="button" class="areachip" data-area="Kyenjojo Market / town centre">Kyenjojo Market / town centre</button><button type="button" class="areachip" data-area="Kasiina">Kasiina</button><button type="button" class="areachip" data-area="District Headquarters side">District Headquarters side</button><button type="button" class="areachip" data-area="Link Bus Park">Link Bus Park</button><button type="button" class="areachip" data-area="Kirongo">Kirongo</button><button type="button" class="areachip" data-area="Kyamutasa">Kyamutasa</button><button type="button" class="areachip" data-area="Ntoma">Ntoma</button><button type="button" class="areachip" data-area="Nyantungo">Nyantungo</button></div><textarea class="field" id="address" rows="2" placeholder="Area, landmark and directions"></textarea></div><label class="formlabel">How will you pay?</label><div class="paychoice" id="paychoice">
+<label class="payopt"><input type="radio" name="pay" value="Cash" checked><span><b>Cash</b><small>On delivery or at pickup</small></span></label>
+<label class="payopt" id="payMtn" style="display:none"><input type="radio" name="pay" value="MTN MoMo"><span><b>MTN MoMo</b><small>Scan or dial to pay now</small></span></label>
+<label class="payopt" id="payAirtel" style="display:none"><input type="radio" name="pay" value="Airtel Money"><span><b>Airtel Money</b><small>Scan or dial to pay now</small></span></label>
+</div><label class="formlabel">Order note (optional)</label><textarea class="field" id="note" rows="2" placeholder="Any preferences or instructions?"></textarea><div class="ordertotal" id="ordertotal"><span>Total</span><b>UGX 0</b></div><div class="totalnote">The total above is the food only. The delivery fee is confirmed by DB Café on WhatsApp, and sending this order does not charge you.</div><button class="btn dark send" type="submit">Place order</button></form></aside></div>
 <script>
 const dishes=[
  // local Ugandan dishes
@@ -99,7 +115,27 @@ const dishes=[
  {id:20,name:'Bushera',price:2000,cat:'drinks',desc:'Warm millet porridge, the traditional cup to start the day.',image:'bushera.webp'},
  {id:21,name:'Tea',price:2000,cat:'drinks',desc:'A comforting freshly brewed cup of tea, served hot.',image:'tea.webp'},
  {id:22,name:'Iced Coffee',price:7000,cat:'drinks',desc:'A chilled creamy coffee drink served over ice.',image:'iced-coffee.webp'}
-];let cart={};
+];
+/* Mobile money: put the café's merchant codes here and the scan-to-pay option
+   switches itself on. Leave a code empty and that network is not offered. */
+const PAY = {
+  mtn:    { label: 'MTN MoMo',     code: '', ussd: '*165#', qr: '' },
+  airtel: { label: 'Airtel Money', code: '', ussd: '*185#', qr: '' }
+};
+async function loadPay(){
+  try{
+    const r = await fetch(ORDERS_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'settings'})});
+    const d = await r.json();
+    if(!d.ok) return;
+    PAY.mtn = Object.assign(PAY.mtn, d.pay.mtn || {});
+    PAY.airtel = Object.assign(PAY.airtel, d.pay.airtel || {});
+    const m = document.getElementById('payMtn'), a = document.getElementById('payAirtel');
+    if(m) m.style.display = PAY.mtn.code ? '' : 'none';
+    if(a) a.style.display = PAY.airtel.code ? '' : 'none';
+  }catch(e){}
+}
+let cart={};
+
 function money(n){return 'UGX '+n.toLocaleString('en-UG')}
 function cartTotal(){return Object.keys(cart).reduce((t,id)=>{const d=dishes.find(x=>x.id==id);return t+(d?d.price*cart[id]:0)},0)}
 let menuCat='all';
@@ -128,7 +164,7 @@ async function sendOrder(e){
   if(btn){btn.disabled=true;btn.textContent='Sending your order…'}
   try{
     const res=await fetch(ORDERS_API,{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({action:'create',name,phone,method,address,note,items:cart})});
+      body:JSON.stringify({action:'create',name,phone,method,address,note,items:cart,paymentMethod:(document.querySelector('input[name="pay"]:checked')||{}).value||'Cash'})});
     const data=await res.json();
     if(!data.ok) throw new Error(data.error||'Could not send the order');
     showDone(data);
@@ -147,10 +183,30 @@ function showDone(d){
   const box=document.getElementById('doneBox');
   const form=document.getElementById('checkout');
   if(!box) return;
+  let payHtml='';
+  const net = d.paymentMethod==='MTN MoMo' ? PAY.mtn : (d.paymentMethod==='Airtel Money' ? PAY.airtel : null);
+  if (net && net.code) {
+    const ussd = net.ussd.replace('#','%23');
+    payHtml = '<div class="paybox">'+
+      '<h4>Pay '+ugx(d.total)+' with '+net.label+'</h4>'+
+      '<p style="margin:0 0 2px;font-size:13px;color:#5b4c3a">Merchant code</p>'+
+      '<div class="paycode">'+net.code+'</div>'+
+      '<p style="margin:0 0 6px;font-size:13px;color:#5b4c3a">Reference (your order number)</p>'+
+      '<p class="payref" style="margin:0 0 10px">'+d.orderNo+'</p>'+
+      (net.qr ? '<img class="payqr" src="'+net.qr+'" alt="Scan to pay with '+net.label+'" width="190" height="190">' : '')+
+      '<ol class="paysteps">'+
+        '<li>Scan the code with your phone camera, or dial <b>'+net.ussd+'</b>.</li>'+
+        '<li>Choose Pay with Merchant Code and enter <b>'+net.code+'</b>.</li>'+
+        '<li>Enter <b>'+ugx(d.total)+'</b> and use <b>'+d.orderNo+'</b> as the reference.</li>'+
+      '</ol>'+
+      '<p style="margin:10px 0 0;font-size:12.5px;color:#7d6a53">We start cooking as soon as the payment shows. Your receipt marks itself paid.</p>'+
+    '</div>';
+  }
   box.innerHTML='<div class="donetick">✓</div><h3>Order received</h3>'+
     '<p class="doneorder">'+d.orderNo+'</p>'+
     '<p>Thank you '+d.name.split(' ')[0]+'. Your order is in the café dashboard and the kitchen can see it now. '+
     'Total '+ugx(d.total)+', delivery fee confirmed when we call you.</p>'+
+    payHtml+
     '<a class="btn dark" href="receipt.html?o='+encodeURIComponent(d.orderNo)+'">Open your receipt →</a>'+
     '<button type="button" class="doneagain" onclick="resetDone()">Order something else</button>';
   box.style.display='block';
@@ -161,8 +217,8 @@ function resetDone(){
   if(box) box.style.display='none';
   if(form) form.style.display='block';
 }
-}
-document.getElementById('year').textContent=new Date().getFullYear();renderMenu();renderCart();toggleAddress();
+document.getElementById('year').textContent=new Date().getFullYear();renderMenu();
+  loadPay();renderCart();toggleAddress();
 
 document.addEventListener('click',function(e){const b=e.target.closest('[data-area]');if(!b)return;const a=document.getElementById('address');if(!a)return;a.value=b.dataset.area+(a.value&&!a.value.includes(b.dataset.area)?' — '+a.value:'');a.focus()});
 </script>

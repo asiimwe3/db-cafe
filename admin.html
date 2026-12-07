@@ -50,6 +50,15 @@
   .gate button{width:100%;margin-top:10px;padding:12px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
   .err{color:var(--red);font-size:13px;font-weight:700;margin-top:10px;min-height:18px}
   @media(max-width:620px){.stats{grid-template-columns:1fr}.amt{margin-left:0;width:100%}}
+.paycard{margin:0 0 16px;border:1px solid #e6ded3;border-radius:12px;background:#fff;padding:0 14px}
+.paycard summary{cursor:pointer;font-weight:800;font-size:14px;padding:12px 0;list-style:none}
+.paycard summary::-webkit-details-marker{display:none}
+.paycard summary::before{content:"⚙ "}
+.payhint{font-size:12.5px;color:#7d6a53;margin:0 0 10px;line-height:1.5}
+.paycard label{display:block;font-size:12px;font-weight:700;color:#7d6a53;margin:0 0 10px}
+.paycard input{display:block;width:100%;margin-top:4px;border:1px solid #e6ded3;border-radius:8px;padding:9px 11px;font:inherit;font-size:14px}
+#savePay{margin:0 0 12px;border:0;border-radius:8px;background:#23180f;color:#fff;font-weight:800;font-size:13px;padding:10px 16px;cursor:pointer}
+.paymsg{font-size:12.5px;color:#1f7a3d;margin:0 0 12px}
 </style>
 </head>
 <body>
@@ -72,6 +81,16 @@
     <button class="pill" id="lock">Lock</button>
   </header>
   <div class="wrap">
+
+    <details class="paycard" id="paycard">
+      <summary>Mobile money settings</summary>
+      <p class="payhint">Type the café's merchant codes. The scan-to-pay option appears on the website the moment a code is saved, and every receipt shows the matching QR.</p>
+      <label>MTN MoMo merchant code<input id="mtnCode" placeholder="e.g. 600123" autocomplete="off"></label>
+      <label>Airtel Money merchant code<input id="airtelCode" placeholder="e.g. 185777" autocomplete="off"></label>
+      <label>Message under the code (optional)<input id="payNote" placeholder="e.g. Send the order number as reference" autocomplete="off"></label>
+      <button id="savePay">Save payment settings</button>
+      <div class="paymsg" id="payMsg"></div>
+    </details>
     <div class="stats">
       <div class="stat"><span>Orders today</span><b id="sCount">0</b></div>
       <div class="stat"><span>Takings today</span><b id="sRev">UGX 0</b></div>
@@ -204,6 +223,29 @@ document.addEventListener('click', async e => {
 
 if (pin) unlock(pin);
 setInterval(() => { if (pin && !document.hidden) refresh(); }, 30000);
+
+document.getElementById('savePay').addEventListener('click', async () => {
+  const btn = document.getElementById('savePay');
+  const msg = document.getElementById('payMsg');
+  btn.disabled = true; btn.textContent = 'Saving…';
+  try{
+    const r = await fetch(API, { method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ action:'saveSettings', pin: sessionStorage.getItem('dbcafe_pin'),
+        mtnCode: document.getElementById('mtnCode').value.trim(),
+        airtelCode: document.getElementById('airtelCode').value.trim(),
+        note: document.getElementById('payNote').value.trim() }) });
+    const d = await r.json();
+    if(!d.ok) throw new Error(d.error || 'Could not save');
+    const m = d.pay.mtn.code ? 'MTN ' + d.pay.mtn.code : 'MTN off';
+    const a = d.pay.airtel.code ? 'Airtel ' + d.pay.airtel.code : 'Airtel off';
+    msg.textContent = 'Saved. ' + m + ' · ' + a + '. The website updates within a minute.';
+  }catch(err){
+    msg.style.color = '#b30f1a';
+    msg.textContent = 'Not saved: ' + (err.message || 'try again');
+  }finally{
+    btn.disabled = false; btn.textContent = 'Save payment settings';
+  }
+});
 </script>
 </body>
 </html>
