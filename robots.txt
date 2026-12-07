@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /invoice.html
+Disallow: /receipt.html
+
+Sitemap: https://asiimwe3.github.io/db-cafe/sitemap.xml

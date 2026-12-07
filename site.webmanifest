@@ -1,0 +1,13 @@
+{
+  "name": "DB Café — Kyenjojo",
+  "short_name": "DB Café",
+  "description": "Fresh meals, warm hospitality and WhatsApp ordering in Kyenjojo Town, Uganda.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fff8ed",
+  "theme_color": "#23180f",
+  "icons": [
+    { "src": "logo-64.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "logo-256.webp", "sizes": "256x256", "type": "image/webp", "purpose": "any" }
+  ]
+}
