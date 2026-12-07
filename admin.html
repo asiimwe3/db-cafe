@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DB Café — Orders</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#23180f">
+<link rel="icon" type="image/png" href="logo-64.png">
+<style>
+  :root{--ink:#23180f;--muted:#7a6a55;--line:#e8dfd2;--gold:#b3732a;--soft:#fbf8f3;--green:#1f7a3d;--red:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--soft);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:14px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+  header img{width:38px;height:38px;object-fit:contain}
+  header b{font-size:16px}
+  header small{display:block;color:var(--muted);font-size:12px;font-weight:600}
+  header .spacer{flex:1}
+  .pill{font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .wrap{max-width:1080px;margin:0 auto;padding:18px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .stat span{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);font-weight:800}
+  .stat b{display:block;font-size:22px;margin-top:4px;font-variant-numeric:tabular-nums}
+  .toolbar{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  .toolbar input{flex:1;min-width:180px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:#fff}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  .top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .no{font-family:ui-monospace,monospace;font-weight:800;letter-spacing:.3px}
+  .when{color:var(--muted);font-size:12px}
+  .amt{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+  .who{margin:6px 0 2px;font-size:14px}
+  .items{margin:8px 0;font-size:12.5px;color:#5b4c3a;white-space:pre-line;line-height:1.5;background:var(--soft);border-radius:8px;padding:9px 11px}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+  select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:13px;background:#fff}
+  .mini{font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;text-decoration:none;color:var(--ink)}
+  .mini.pay{border-color:var(--green);color:var(--green)}
+  .mini.paid{background:#e8f6ec;border-color:#bfe3c9;color:var(--green)}
+  .mini.link{border-color:var(--gold);color:var(--gold)}
+  .tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;padding:4px 9px;border-radius:999px;background:#fdf0e2;color:var(--gold)}
+  .tag.Completed{background:#e8f6ec;color:var(--green)}
+  .tag.Cancelled{background:#fdeceb;color:var(--red)}
+  .tag.Confirmed,.tag.Preparing,.tag\.On{background:#eef2fb;color:#2a4fa8}
+  .empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:14px}
+  .gate{max-width:380px;margin:14vh auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px;text-align:center}
+  .gate img{width:54px;height:54px;object-fit:contain;margin-bottom:8px}
+  .gate h1{font-size:19px;margin:0 0 6px}
+  .gate p{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .gate input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;text-align:center;letter-spacing:2px}
+  .gate button{width:100%;margin-top:10px;padding:12px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+  .err{color:var(--red);font-size:13px;font-weight:700;margin-top:10px;min-height:18px}
+  @media(max-width:620px){.stats{grid-template-columns:1fr}.amt{margin-left:0;width:100%}}
+</style>
+</head>
+<body>
+
+<div id="gate" class="gate">
+  <img src="logo-256.webp" alt="DB Café">
+  <h1>Café orders</h1>
+  <p>Enter the staff PIN to open today's orders.</p>
+  <input id="pin" type="password" inputmode="text" autocomplete="current-password" placeholder="PIN" aria-label="Staff PIN">
+  <button id="enter">Open dashboard</button>
+  <div class="err" id="err"></div>
+</div>
+
+<div id="app" style="display:none">
+  <header>
+    <img src="logo-256.webp" alt="DB Café">
+    <div><b>Orders</b><small>DB Café, Kyenjojo</small></div>
+    <div class="spacer"></div>
+    <button class="pill" id="refresh">Refresh</button>
+    <button class="pill" id="lock">Lock</button>
+  </header>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><span>Orders today</span><b id="sCount">0</b></div>
+      <div class="stat"><span>Takings today</span><b id="sRev">UGX 0</b></div>
+      <div class="stat"><span>Waiting to confirm</span><b id="sNew">0</b></div>
+    </div>
+    <div class="toolbar">
+      <input id="q" placeholder="Search name, phone or order number">
+      <select id="filter">
+        <option value="">All statuses</option>
+        <option value="New">New</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Preparing">Preparing</option>
+        <option value="On the way">On the way</option>
+        <option value="Completed">Completed</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+    </div>
+    <div id="list"></div>
+  </div>
+</div>
+
+<script>
+const API = 'https://superagent-c4c23880.base44.app/functions/cafeOrders';
+const ugx = n => 'UGX ' + Number(n || 0).toLocaleString('en-UG');
+const STATUSES = ['New','Confirmed','Preparing','On the way','Completed','Cancelled'];
+let pin = sessionStorage.getItem('dbcafe_pin') || '';
+let orders = [];
+
+const $ = id => document.getElementById(id);
+
+function when(iso){
+  const d = new Date(iso);
+  if (isNaN(d)) return '';
+  const today = new Date();
+  const sameDay = d.toDateString() === today.toDateString();
+  return sameDay
+    ? d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'})
+    : d.toLocaleDateString('en-GB', {day:'2-digit', month:'short'}) + ' ' + d.toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'});
+}
+
+async function call(payload){
+  const res = await fetch(API, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+  return res.json();
+}
+
+async function unlock(entered){
+  $('err').textContent = '';
+  const data = await call({action:'list', pin: entered});
+  if (!data.ok){ $('err').textContent = data.error === 'Wrong PIN' ? 'That PIN is not right.' : (data.error || 'Could not open'); return; }
+  pin = entered; sessionStorage.setItem('dbcafe_pin', pin);
+  $('gate').style.display = 'none';
+  $('app').style.display = 'block';
+  apply(data);
+}
+
+function apply(data){
+  orders = data.orders || [];
+  $('sCount').textContent = data.today ? data.today.count : 0;
+  $('sRev').textContent = ugx(data.today ? data.today.revenue : 0);
+  $('sNew').textContent = data.today ? data.today.new : 0;
+  paint();
+}
+
+function paint(){
+  const q = $('q').value.trim().toLowerCase();
+  const f = $('filter').value;
+  const rows = orders.filter(o => {
+    if (f && o.status !== f) return false;
+    if (!q) return true;
+    return (o.name + ' ' + o.phone + ' ' + o.orderNo).toLowerCase().includes(q);
+  });
+  if (!rows.length){ $('list').innerHTML = '<div class="empty">No orders match that yet.</div>'; return; }
+
+  $('list').innerHTML = rows.map(o => {
+    const tagClass = 'tag ' + String(o.status || 'New').replace(/\s+/g,'');
+    const opts = STATUSES.map(s => `<option value="${s}" ${s === o.status ? 'selected' : ''}>${s}</option>`).join('');
+    return `<div class="card" data-no="${o.orderNo}">
+      <div class="top">
+        <span class="no">${o.orderNo}</span>
+        <span class="${tagClass}">${o.status || 'New'}</span>
+        <span class="when">${when(o.created_date)}</span>
+        <span class="amt">${ugx(o.total)}</span>
+      </div>
+      <div class="who"><b>${o.name || ''}</b> · ${o.phone || ''} · ${o.method || ''}${o.address ? ' · ' + o.address : ''}</div>
+      <div class="items">${(o.itemsText || '').replace(/</g,'&lt;')}</div>
+      ${o.note ? `<div class="who" style="color:#8a7455">Note: ${o.note.replace(/</g,'&lt;')}</div>` : ''}
+      <div class="acts">
+        <select data-status="${o.orderNo}">${opts}</select>
+        <button class="mini ${o.paid ? 'paid' : 'pay'}" data-paid="${o.orderNo}" data-value="${o.paid ? 'false' : 'true'}">${o.paid ? '✓ Paid' : 'Mark paid'}</button>
+        <a class="mini link" href="receipt.html?o=${encodeURIComponent(o.orderNo)}" target="_blank" rel="noopener">Receipt</a>
+        <a class="mini" href="tel:${String(o.phone||'').replace(/\s/g,'')}">Call</a>
+        <a class="mini" href="https://wa.me/256${String(o.phone||'').replace(/\D/g,'').replace(/^0/,'')}" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+async function refresh(){
+  if (!pin) return;
+  const data = await call({action:'list', pin});
+  if (data.ok) apply(data);
+  else if (data.error === 'Wrong PIN'){ sessionStorage.removeItem('dbcafe_pin'); location.reload(); }
+}
+
+$('enter').addEventListener('click', () => unlock($('pin').value.trim()));
+$('pin').addEventListener('keydown', e => { if (e.key === 'Enter') unlock($('pin').value.trim()); });
+$('refresh').addEventListener('click', refresh);
+$('lock').addEventListener('click', () => { sessionStorage.removeItem('dbcafe_pin'); location.reload(); });
+$('q').addEventListener('input', paint);
+$('filter').addEventListener('change', paint);
+
+document.addEventListener('click', async e => {
+  const sel = e.target.closest('[data-status]');
+  const pay = e.target.closest('[data-paid]');
+  if (sel){
+    const orderNo = sel.dataset.status;
+    sel.disabled = true;
+    const data = await call({action:'update', pin, orderNo, status: sel.value});
+    sel.disabled = false;
+    if (data.ok) refresh(); else alert(data.error || 'Could not update');
+  }
+  if (pay){
+    const orderNo = pay.dataset.paid;
+    pay.disabled = true;
+    const data = await call({action:'update', pin, orderNo, paid: pay.dataset.value === 'true'});
+    pay.disabled = false;
+    if (data.ok) refresh(); else alert(data.error || 'Could not update');
+  }
+});
+
+if (pin) unlock(pin);
+setInterval(() => { if (pin && !document.hidden) refresh(); }, 30000);
+</script>
+</body>
+</html>

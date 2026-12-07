@@ -42,6 +42,13 @@
 .cartrow em{font-style:normal;font-weight:800;font-size:13px;margin-left:4px;color:#23180f;white-space:nowrap}
 .dish .price{font-size:15.5px;font-weight:800;letter-spacing:-.2px;color:#23180f}
 @media(max-width:520px){.cartrow em{display:block;margin:2px 0 0;text-align:right}}
+.donebox{padding:6px 2px 4px;text-align:center}
+.donetick{width:54px;height:54px;margin:6px auto 10px;border-radius:50%;background:#e8f6ec;color:#1f7a3d;font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.donebox h3{margin:0 0 4px;font-size:20px}
+.doneorder{font-family:ui-monospace,monospace;font-weight:800;color:#b3732a;margin:0 0 10px;letter-spacing:.5px}
+.donebox p{color:#5b4c3a;font-size:14px;line-height:1.5;margin:0 0 12px}
+.donebox .btn{display:block;margin:0 0 8px}
+.doneagain{background:none;border:0;color:#8a7455;font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -60,11 +67,11 @@
 </div>
 <p class="maplink"><a href="https://www.google.com/maps/search/?api=1&query=Kyenjojo+Market%2C+Kyenjojo%2C+Uganda" target="_blank" rel="noopener">Open Kyenjojo Market in Google Maps for directions ↗</a></p><div class="notice"><b>Delivery fee:</b> confirmed on WhatsApp when you order, because it depends on the distance and the order size. Outside the town council we arrange it case by case.</div>
 </section>
-<section class="orderband"><div class="orderbox"><div><h2>Good food is just a message away.</h2><p>Build your order here, choose delivery or pickup, and send it directly to our WhatsApp. Our team will reply to confirm your order and the final total.</p></div><button class="btn" onclick="openCart()">Start your order →</button></div></section>
+<section class="orderband"><div class="orderbox"><div><h2>Good food is just a message away.</h2><p>Build your order here, choose delivery or pickup, and send it straight to our kitchen. Our team will reply to confirm your order and the final total.</p></div><button class="btn" onclick="openCart()">Start your order →</button></div></section>
 <section class="about" id="about"><div class="aboutpic" role="img" aria-label="Warmly lit DB Café interior with wood finishes and green plants"></div><div><div class="kicker">The DB Café feeling</div><h2>A warm welcome, every time.</h2><p>Designed around warm wood, golden light and natural greenery, DB Café is a welcoming place to catch up, take a break and enjoy something delicious.</p><p>Find us in <b>Kyenjojo Town, Uganda</b>. Call or WhatsApp us for directions, reservations and today's menu.</p><a class="btn dark" href="https://wa.me/256762306675?text=Hello%20DB%20Cafe%2C%20please%20share%20your%20location%20and%20today%27s%20menu.">Ask us on WhatsApp</a></div></section>
 </main>
-<footer id="contact"><div class="contact"><div class="contactin"><div><img src="logo-256.webp" width="256" height="199" alt="DB Café logo" style="width:150px;max-width:100%;height:105px;object-fit:contain;background:#020703;border-radius:10px;padding:4px"><p>Good Food, Good Mood.<br>Your warm neighbourhood café in Kyenjojo.</p></div><div><h3>Visit us</h3><p>Kyenjojo Town<br>Uganda</p><a href="https://www.google.com/maps/search/?api=1&query=Kyenjojo+Town+Uganda" target="_blank" rel="noopener">Find Kyenjojo on the map ↗</a></div><div><h3>Get in touch</h3><p><a href="tel:+256762306675">+256 762 306675</a><br><a href="https://wa.me/256762306675" target="_blank" rel="noopener">WhatsApp DB Café ↗</a></p><p>For delivery, pickup and menu enquiries.</p></div></div></div><div class="foot">© <span id="year"></span> DB Café · Kyenjojo Town, Uganda. All rights reserved.</div></footer>
-<div class="drawerback" id="drawerback" onclick="backdropClose(event)"><aside class="drawer"><div class="drawhead"><h2>Your order</h2><button class="close" onclick="closeCart()" aria-label="Close cart">×</button></div><div id="cartitems" class="cartitems"><div class="empty">Your basket is waiting for something delicious.</div></div><form id="checkout" onsubmit="sendOrder(event)"><label class="formlabel">Your name</label><input class="field" id="customer" required placeholder="Enter your name"><label class="formlabel">Phone number</label><input class="field" id="phone" required type="tel" placeholder="Your contact number"><label class="formlabel">How would you like your order?</label><div class="deliveryopts"><label><input type="radio" name="method" value="Delivery" checked onchange="toggleAddress()"> Delivery</label><label><input type="radio" name="method" value="Pickup" onchange="toggleAddress()"> Pickup</label></div><div id="addresswrap"><label class="formlabel">Delivery location / address</label><div class="areachips"><button type="button" class="areachip" data-area="Kyenjojo Market / town centre">Kyenjojo Market / town centre</button><button type="button" class="areachip" data-area="Kasiina">Kasiina</button><button type="button" class="areachip" data-area="District Headquarters side">District Headquarters side</button><button type="button" class="areachip" data-area="Link Bus Park">Link Bus Park</button><button type="button" class="areachip" data-area="Kirongo">Kirongo</button><button type="button" class="areachip" data-area="Kyamutasa">Kyamutasa</button><button type="button" class="areachip" data-area="Ntoma">Ntoma</button><button type="button" class="areachip" data-area="Nyantungo">Nyantungo</button></div><textarea class="field" id="address" rows="2" placeholder="Area, landmark and directions"></textarea></div><label class="formlabel">Order note (optional)</label><textarea class="field" id="note" rows="2" placeholder="Any preferences or instructions?"></textarea><div class="ordertotal" id="ordertotal"><span>Total</span><b>UGX 0</b></div><div class="totalnote">The total above is the food only. The delivery fee is confirmed by DB Café on WhatsApp, and sending this order does not charge you.</div><button class="btn dark send" type="submit">Send order on WhatsApp ↗</button></form></aside></div>
+<footer id="contact"><div class="contact"><div class="contactin"><div><img src="logo-256.webp" width="256" height="199" alt="DB Café logo" style="width:150px;max-width:100%;height:105px;object-fit:contain;background:#020703;border-radius:10px;padding:4px"><p>Good Food, Good Mood.<br>Your warm neighbourhood café in Kyenjojo.</p></div><div><h3>Visit us</h3><p>Kyenjojo Town<br>Uganda</p><a href="https://www.google.com/maps/search/?api=1&query=Kyenjojo+Town+Uganda" target="_blank" rel="noopener">Find Kyenjojo on the map ↗</a></div><div><h3>Get in touch</h3><p><a href="tel:+256762306675">+256 762 306675</a><br><a href="https://wa.me/256762306675" target="_blank" rel="noopener">WhatsApp DB Café ↗</a></p><p>For delivery, pickup and menu enquiries.</p></div></div></div><div class="foot">© <span id="year"></span> DB Café · Kyenjojo Town, Uganda. All rights reserved.</div><span style="opacity:.55;font-size:11px">· <a href="admin.html" style="color:inherit;text-decoration:none">Staff orders</a></span></footer>
+<div class="drawerback" id="drawerback" onclick="backdropClose(event)"><aside class="drawer"><div class="drawhead"><h2>Your order</h2><button class="close" onclick="closeCart()" aria-label="Close cart">×</button></div><div id="cartitems" class="cartitems"><div class="empty">Your basket is waiting for something delicious.</div></div><div id="doneBox" class="donebox" style="display:none"></div><form id="checkout" onsubmit="sendOrder(event)"><label class="formlabel">Your name</label><input class="field" id="customer" required placeholder="Enter your name"><label class="formlabel">Phone number</label><input class="field" id="phone" required type="tel" placeholder="Your contact number"><label class="formlabel">How would you like your order?</label><div class="deliveryopts"><label><input type="radio" name="method" value="Delivery" checked onchange="toggleAddress()"> Delivery</label><label><input type="radio" name="method" value="Pickup" onchange="toggleAddress()"> Pickup</label></div><div id="addresswrap"><label class="formlabel">Delivery location / address</label><div class="areachips"><button type="button" class="areachip" data-area="Kyenjojo Market / town centre">Kyenjojo Market / town centre</button><button type="button" class="areachip" data-area="Kasiina">Kasiina</button><button type="button" class="areachip" data-area="District Headquarters side">District Headquarters side</button><button type="button" class="areachip" data-area="Link Bus Park">Link Bus Park</button><button type="button" class="areachip" data-area="Kirongo">Kirongo</button><button type="button" class="areachip" data-area="Kyamutasa">Kyamutasa</button><button type="button" class="areachip" data-area="Ntoma">Ntoma</button><button type="button" class="areachip" data-area="Nyantungo">Nyantungo</button></div><textarea class="field" id="address" rows="2" placeholder="Area, landmark and directions"></textarea></div><label class="formlabel">Order note (optional)</label><textarea class="field" id="note" rows="2" placeholder="Any preferences or instructions?"></textarea><div class="ordertotal" id="ordertotal"><span>Total</span><b>UGX 0</b></div><div class="totalnote">The total above is the food only. The delivery fee is confirmed by DB Café on WhatsApp, and sending this order does not charge you.</div><button class="btn dark send" type="submit">Place order</button></form></aside></div>
 <script>
 const dishes=[
  // local Ugandan dishes
@@ -103,7 +110,58 @@ function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id]
 function renderCart(){const el=document.getElementById('cartitems');const ids=Object.keys(cart);if(!ids.length){el.innerHTML='<div class="empty">Your basket is waiting for something delicious.</div>';paintTotal();return}el.innerHTML=ids.map(id=>{const d=dishes.find(x=>x.id==id);return `<div class="cartrow"><div><b>${d.name}</b><small>${money(d.price)} each</small></div><div class="qty"><button type="button" onclick="changeQty(${id},-1)">−</button><b>${cart[id]}</b><button type="button" onclick="changeQty(${id},1)">+</button><em>${money(d.price*cart[id])}</em></div></div>`}).join('');paintTotal()}
 function paintTotal(){const el=document.getElementById('ordertotal');if(!el)return;const t=cartTotal();el.innerHTML=t?`<span>Total</span><b>${money(t)}</b>`:'<span>Total</span><b>UGX 0</b>'}
 function openCart(){document.getElementById('drawerback').classList.add('open');document.body.style.overflow='hidden'}function closeCart(){document.getElementById('drawerback').classList.remove('open');document.body.style.overflow=''}function backdropClose(e){if(e.target.id==='drawerback')closeCart()}function toggleAddress(){const delivery=document.querySelector('input[name="method"]:checked').value==='Delivery';document.getElementById('addresswrap').style.display=delivery?'block':'none';document.getElementById('address').required=delivery}
-function sendOrder(e){e.preventDefault();const ids=Object.keys(cart);if(!ids.length){alert('Please add at least one item to your order.');return}const name=document.getElementById('customer').value.trim(),phone=document.getElementById('phone').value.trim(),method=document.querySelector('input[name="method"]:checked').value,address=document.getElementById('address').value.trim(),note=document.getElementById('note').value.trim();const lines=ids.map(id=>{const d=dishes.find(x=>x.id==id);return `• ${d.name} x ${cart[id]} — ${money(d.price*cart[id])}`});let msg=`Hello DB Café! I'd like to place an order.\n\nName: ${name}\nPhone: ${phone}\nOrder type: ${method}\n${method==='Delivery'?'Delivery location: '+address+'\n':''}\nItems:\n${lines.join('\n')}\nTotal: ${money(cartTotal())}\n\nPlease confirm availability and the delivery fee.${note?'\n\nNote: '+note:''}`;window.open('https://wa.me/256762306675?text='+encodeURIComponent(msg),'_blank','noopener');}
+const ORDERS_API='https://superagent-c4c23880.base44.app/functions/cafeOrders';
+function ugx(n){return 'UGX '+Number(n).toLocaleString('en-UG')}
+async function sendOrder(e){
+  e.preventDefault();
+  const ids=Object.keys(cart);
+  if(!ids.length){alert('Please add at least one item to your order.');return}
+  const name=document.getElementById('customer').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const method=document.querySelector('input[name="method"]:checked').value;
+  const address=document.getElementById('address').value.trim();
+  const note=document.getElementById('note').value.trim();
+  if(!name||!phone){alert('Please add your name and phone number.');return}
+  if(method==='Delivery'&&!address){alert('Please tell us the delivery area.');return}
+  const btn=e.target.querySelector('button[type="submit"]');
+  const label=btn?btn.textContent:'';
+  if(btn){btn.disabled=true;btn.textContent='Sending your order…'}
+  try{
+    const res=await fetch(ORDERS_API,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'create',name,phone,method,address,note,items:cart})});
+    const data=await res.json();
+    if(!data.ok) throw new Error(data.error||'Could not send the order');
+    showDone(data);
+    cart={};renderCart();
+    document.getElementById('customer').value='';
+    document.getElementById('phone').value='';
+    document.getElementById('address').value='';
+    document.getElementById('note').value='';
+  }catch(err){
+    alert('Sorry, the order did not go through.\n'+(err.message||'')+'\n\nYou can still call or message us on 0762 306 675.');
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent=label}
+  }
+}
+function showDone(d){
+  const box=document.getElementById('doneBox');
+  const form=document.getElementById('checkout');
+  if(!box) return;
+  box.innerHTML='<div class="donetick">✓</div><h3>Order received</h3>'+
+    '<p class="doneorder">'+d.orderNo+'</p>'+
+    '<p>Thank you '+d.name.split(' ')[0]+'. Your order is in the café dashboard and the kitchen can see it now. '+
+    'Total '+ugx(d.total)+', delivery fee confirmed when we call you.</p>'+
+    '<a class="btn dark" href="receipt.html?o='+encodeURIComponent(d.orderNo)+'">Open your receipt →</a>'+
+    '<button type="button" class="doneagain" onclick="resetDone()">Order something else</button>';
+  box.style.display='block';
+  if(form) form.style.display='none';
+}
+function resetDone(){
+  const box=document.getElementById('doneBox');const form=document.getElementById('checkout');
+  if(box) box.style.display='none';
+  if(form) form.style.display='block';
+}
+}
 document.getElementById('year').textContent=new Date().getFullYear();renderMenu();renderCart();toggleAddress();
 
 document.addEventListener('click',function(e){const b=e.target.closest('[data-area]');if(!b)return;const a=document.getElementById('address');if(!a)return;a.value=b.dataset.area+(a.value&&!a.value.includes(b.dataset.area)?' — '+a.value:'');a.focus()});
