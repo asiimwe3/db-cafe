@@ -72,3 +72,17 @@ Every order produces two documents from one record:
 
 Both print or save as PDF on any phone, both are linked from the order confirmation,
 and the dashboard gives staff an Invoice and a Receipt button per order.
+
+## Pesapal (automatic payment)
+
+`functions/cafePesapal.ts` holds the whole integration, separate from the order function
+so orders keep working whatever happens to the payment keys.
+
+Secrets to set in the Base44 editor: `PESAPAL_CONSUMER_KEY`, `PESAPAL_CONSUMER_SECRET`,
+`PESAPAL_ENV` (`sandbox` or `live`). After that, POST `{action:'registerIpn', pin:'...'}`
+once to register the callback and get `PESAPAL_IPN_ID`.
+
+Flow: customer picks *Pay online (Pesapal)*, the site asks the function for a payment
+link, Pesapal takes the money and calls the function back, the order is marked paid and
+the receipt turns valid by itself. Nothing is marked paid unless Pesapal reports
+completed *and* the amount covers the order total.

@@ -87,6 +87,7 @@
 <label class="payopt"><input type="radio" name="pay" value="Cash" checked><span><b>Cash</b><small>On delivery or at pickup</small></span></label>
 <label class="payopt" id="payMtn" style="display:none"><input type="radio" name="pay" value="MTN MoMo"><span><b>MTN MoMo</b><small>Scan or dial to pay now</small></span></label>
 <label class="payopt" id="payAirtel" style="display:none"><input type="radio" name="pay" value="Airtel Money"><span><b>Airtel Money</b><small>Scan or dial to pay now</small></span></label>
+      <label class="payopt" id="payPesa" style="display:none"><input type="radio" name="pay" value="Pesapal"><span><b>Pay online (Pesapal)</b><small>Card or mobile money, receipt at once</small></span></label>
 </div><label class="formlabel">Order note (optional)</label><textarea class="field" id="note" rows="2" placeholder="Any preferences or instructions?"></textarea><div class="ordertotal" id="ordertotal"><span>Total</span><b>UGX 0</b></div><div class="totalnote">The total above is the food only. The delivery fee is confirmed by DB Café on WhatsApp, and sending this order does not charge you.</div><button class="btn dark send" type="submit">Place order</button></form></aside></div>
 <script>
 const dishes=[
@@ -136,6 +137,26 @@ async function loadPay(){
 }
 let cart={};
 
+
+async function loadPesapal(){
+  try{
+    const r = await fetch(PESAPAL_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'status'})});
+    const d = await r.json();
+    if(d && d.configured) document.getElementById('payPesa').style.display = '';
+  }catch(e){}
+}
+async function payWithPesapal(orderNo){
+  const w = window.open('', '_blank');
+  try{
+    const r = await fetch(PESAPAL_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'pay',orderNo})});
+    const d = await r.json();
+    if(!d.ok || !d.redirectUrl) throw new Error(d.error || 'Could not start the payment');
+    if(w) w.location = d.redirectUrl; else location.href = d.redirectUrl;
+  }catch(e){
+    if(w) w.close();
+    alert('The online payment could not start.\n'+(e.message||'')+'\n\nYou can still pay by mobile money or on delivery.');
+  }
+}
 function money(n){return 'UGX '+n.toLocaleString('en-UG')}
 function cartTotal(){return Object.keys(cart).reduce((t,id)=>{const d=dishes.find(x=>x.id==id);return t+(d?d.price*cart[id]:0)},0)}
 let menuCat='all';
@@ -147,6 +168,7 @@ function renderCart(){const el=document.getElementById('cartitems');const ids=Ob
 function paintTotal(){const el=document.getElementById('ordertotal');if(!el)return;const t=cartTotal();el.innerHTML=t?`<span>Total</span><b>${money(t)}</b>`:'<span>Total</span><b>UGX 0</b>'}
 function openCart(){document.getElementById('drawerback').classList.add('open');document.body.style.overflow='hidden'}function closeCart(){document.getElementById('drawerback').classList.remove('open');document.body.style.overflow=''}function backdropClose(e){if(e.target.id==='drawerback')closeCart()}function toggleAddress(){const delivery=document.querySelector('input[name="method"]:checked').value==='Delivery';document.getElementById('addresswrap').style.display=delivery?'block':'none';document.getElementById('address').required=delivery}
 const ORDERS_API='https://superagent-c4c23880.base44.app/functions/cafeOrders';
+const PESAPAL_API='https://superagent-c4c23880.base44.app/functions/cafePesapal';
 function ugx(n){return 'UGX '+Number(n).toLocaleString('en-UG')}
 async function sendOrder(e){
   e.preventDefault();
@@ -207,6 +229,7 @@ function showDone(d){
     '<p>Thank you '+d.name.split(' ')[0]+'. Your order is in the café dashboard and the kitchen can see it now. '+
     'Total '+ugx(d.total)+', delivery fee confirmed when we call you.</p>'+
     payHtml+
+    (d.paymentMethod==='Pesapal' ? '<button type="button" class="btn dark" onclick="payWithPesapal(\''+d.orderNo+'\')">Pay '+ugx(d.total)+' now →</button>' : '')+
     '<a class="btn dark" href="invoice.html?o='+encodeURIComponent(d.orderNo)+'">Open your invoice →</a>'+
     '<a class="btn ghost" style="display:block;margin:0 0 8px" href="receipt.html?o='+encodeURIComponent(d.orderNo)+'">See your receipt</a>'+
     '<button type="button" class="doneagain" onclick="resetDone()">Order something else</button>';
@@ -219,7 +242,7 @@ function resetDone(){
   if(form) form.style.display='block';
 }
 document.getElementById('year').textContent=new Date().getFullYear();renderMenu();
-  loadPay();renderCart();toggleAddress();
+  loadPay();loadPesapal();renderCart();toggleAddress();
 
 document.addEventListener('click',function(e){const b=e.target.closest('[data-area]');if(!b)return;const a=document.getElementById('address');if(!a)return;a.value=b.dataset.area+(a.value&&!a.value.includes(b.dataset.area)?' — '+a.value:'');a.focus()});
 </script>

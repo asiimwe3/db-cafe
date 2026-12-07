@@ -82,15 +82,43 @@ function when(iso){
 }
 
 
+const PESAPAL_API = 'https://superagent-c4c23880.base44.app/functions/cafePesapal';
+async function payWithPesapal(orderNo){
+  const w = window.open('', '_blank');
+  try{
+    const r = await fetch(PESAPAL_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'pay',orderNo})});
+    const d = await r.json();
+    if(!d.ok || !d.redirectUrl) throw new Error(d.error || 'Could not start the payment');
+    if(w) w.location = d.redirectUrl; else location.href = d.redirectUrl;
+  }catch(e){
+    if(w) w.close();
+    alert('The online payment could not start.\n'+(e.message||'')+'\n\nYou can still pay by mobile money or on delivery.');
+  }
+}
+async function refreshPesapal(o){
+  if (o.paid || o.paymentMethod !== 'Pesapal') return false;
+  try{
+    const r = await fetch(PESAPAL_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'check',orderNo:o.orderNo})});
+    const d = await r.json();
+    return Boolean(d && d.paid);
+  }catch(e){ return false; }
+}
 function payPanel(o){
   if (o.paid) return '';
+  if (o.paymentMethod === 'Pesapal') {
+    return `<div class="paybox">
+      <b>Pay ${ugx(o.total)} online</b>
+      <p>Card or mobile money, handled by Pesapal. This page marks itself paid the moment the money clears.</p>
+      <button class="btn dark" style="margin-top:10px;width:100%" onclick="payWithPesapal('${o.orderNo}')">Pay ${ugx(o.total)} now</button>
+    </div>`;
+  }
   const net = o.paymentMethod === 'MTN MoMo' ? PAY.mtn : (o.paymentMethod === 'Airtel Money' ? PAY.airtel : null);
   if (!net || !net.code) return '';
   const qr = net.qr;
   return `<div class="paybox">
     <b>Pay ${ugx(o.total)} with ${net.label}</b>
     <p>Merchant code <span class="code">${net.code}</span></p>
-    ${qr ? `<img src="${qr}"` alt="Scan to pay with ${net.label}" width="180" height="180">` : ""}
+    ${qr ? `<img src="${qr}" alt="Scan to pay with ${net.label}" width="180" height="180">` : ""}
     <p class="how">Scan with your phone camera, or dial ${net.ussd}, choose Pay with Merchant Code, enter ${net.code}, amount ${ugx(o.total)} and reference ${o.orderNo}.</p>
   </div>`;
 }
@@ -151,7 +179,13 @@ async function load(){
     await loadPay();
     const res = await fetch(API, { method:'POST', headers:{'Content-Type':'application/json'},
       body: JSON.stringify({ action:'get', orderNo }) });
-    const data = await res.json();
+    let data = await res.json();
+    if (data.ok && data.order && !data.order.paid && data.order.paymentMethod === 'Pesapal') {
+      if (await refreshPesapal(data.order)) {
+        const again = await fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ action:'get', orderNo }) });
+        data = await again.json();
+      }
+    }
     if (!data.ok) throw new Error(data.error || 'Not found');
     paint(data.order);
   }catch(e){
